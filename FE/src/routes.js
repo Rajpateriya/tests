@@ -17,7 +17,12 @@ export const ROUTES = {
   about: '/about-us',
   refund: '/legal/refund-policy',
   cart: '/cart',
+  onboardingCategory: '/onboarding-category',
+  onboardingCategoryTypo: '/onboaring-category',
+  onboardingBase: '/onboarding',
 };
+
+export const onboardingCategoryPath = (slug) => `${ROUTES.onboardingBase}/${encodeURIComponent(slug)}`;
 
 // /dashboard/<tab>; the first one is the default.
 export const DASHBOARD_TABS = ['mission', 'analytics', 'courses', 'typing', 'mocks', 'support'];

@@ -116,6 +116,17 @@ async def init_db_indexes(db: AsyncIOMotorDatabase) -> None:
         ])
     except Exception as e:
         logger.warning(f"Could not create pending_registrations indexes: {e}")
+
+    # Generic partner onboarding collection indexes
+    try:
+        await db.partner_onboardings.create_indexes([
+            IndexModel([("category_slug", ASCENDING), ("payment_status", ASCENDING)], name="idx_partner_onboardings_cat_status"),
+            IndexModel([("data.email", ASCENDING)], sparse=True, name="idx_partner_onboardings_email"),
+            IndexModel([("razorpay_order_id", ASCENDING)], sparse=True, name="idx_partner_onboardings_order_id"),
+            IndexModel([("created_at", ASCENDING)], name="idx_partner_onboardings_created_at"),
+        ])
+    except Exception as e:
+        logger.warning(f"Could not create partner_onboardings indexes: {e}")
     # Remove legacy mock/default passes so empty state returns 'No passes available'
     try:
         res = await db.passes.delete_many({"_id": {"$in": ["pass_monthly", "pass_annual", "pass_7_days"]}})

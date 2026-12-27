@@ -7,6 +7,7 @@ from app.api.v1.endpoints import (
     courses,
     generation,
     notifications,
+    onboarding,
     payments,
     questions,
     results,
@@ -37,4 +38,5 @@ api_v1_router.include_router(support.router)
 api_v1_router.include_router(notifications.router)
 api_v1_router.include_router(payments.router)
 api_v1_router.include_router(payments.router, prefix="/payments")
+api_v1_router.include_router(onboarding.router)
 

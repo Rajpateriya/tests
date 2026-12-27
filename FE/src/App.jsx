@@ -20,6 +20,8 @@ import { PrivacyPolicyPage } from './pages/PrivacyPolicyPage';
 import { AboutUsPage } from './pages/AboutUsPage';
 import { Footer } from './components/Footer';
 import { CartPage } from './pages/CartPage';
+import { OnboardingCategoryPage } from './pages/OnboardingCategoryPage';
+import { PartnerOnboardingPage } from './pages/PartnerOnboardingPage';
 import { api } from './services/api';
 import { ROUTES, DASHBOARD_TABS, homePathFor } from './routes';
 
@@ -422,6 +424,20 @@ function AppContent() {
           <Route
             path={ROUTES.cart}
             element={<CartPage />}
+          />
+
+          {/* Generic Category-Driven Partner Onboarding Hub & Dynamic Forms */}
+          <Route
+            path={ROUTES.onboardingCategory}
+            element={<OnboardingCategoryPage />}
+          />
+          <Route
+            path={ROUTES.onboardingCategoryTypo}
+            element={<Navigate to={ROUTES.onboardingCategory} replace />}
+          />
+          <Route
+            path={`${ROUTES.onboardingBase}/:categorySlug`}
+            element={<PartnerOnboardingPage />}
           />
 
           {/* Anything else goes home */}

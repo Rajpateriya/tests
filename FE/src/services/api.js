@@ -62,19 +62,22 @@ function forceSessionExpired() {
   window.dispatchEvent(new Event('govexam:session-expired'));
 }
 
+// Deduplicates identical concurrent GET requests (e.g. React 19 StrictMode double-mounts
+// in dev, or sibling components mounting together) so the backend only receives one call.
+// Entries are always cleared on settle, so subsequent fetches always receive fresh data.
+const inFlightGets = new Map();
+
 // Generic fetch wrapper
 async function request(endpoint, options = {}, _retried = false) {
-  const url = `${BASE_URL}${endpoint}`;
-  const config = {
-    ...options,
-    headers: {
-      ...getAuthHeaders(),
-      ...(options.headers || {}),
-    },
+  const method = (options.method || 'GET').toUpperCase();
+  const headers = {
+    ...getAuthHeaders(),
+    ...(options.headers || {}),
   };
+  const url = `${BASE_URL}${endpoint}`;
 
-  try {
-    const res = await fetch(url, config);
+  const execute = async () => {
+    const res = await fetch(url, { ...options, headers });
     const json = await res.json();
     if (!res.ok || json.success === false) {
       // Access token expired/invalid: try one silent refresh, then retry this call once.
@@ -94,6 +97,26 @@ async function request(endpoint, options = {}, _retried = false) {
       throw error;
     }
     return json.data;
+  };
+
+  if (method === 'GET' && !_retried && !options.signal) {
+    const authTag = headers.Authorization ? headers.Authorization.slice(-16) : 'anon';
+    const key = `GET:${url}:${authTag}`;
+    if (inFlightGets.has(key)) return inFlightGets.get(key);
+    const promise = execute()
+      .catch((err) => {
+        console.warn(`[API] ${endpoint} request failed:`, err.message);
+        throw err;
+      })
+      .finally(() => {
+        inFlightGets.delete(key);
+      });
+    inFlightGets.set(key, promise);
+    return promise;
+  }
+
+  try {
+    return await execute();
   } catch (err) {
     console.warn(`[API] ${endpoint} request failed:`, err.message);
     throw err;
@@ -201,6 +224,11 @@ async function streamNotifications(onEvent, signal) {
     await wait(RETRY_MS);
   }
 }
+
+// Lightweight in-memory caches for static onboarding metadata so navigating
+// between /onboarding-category and /onboarding/:slug never re-fetches schemas.
+let onboardingCategoriesCache = null;
+const onboardingCategoryBySlugCache = new Map();
 
 // API Endpoints Mapping
 export const api = {
@@ -911,5 +939,67 @@ export const api = {
         method: 'POST',
         body: JSON.stringify({ order_id, payment_id, signature, coins_used, course_ids }),
       }),
+  },
+
+  // Generic Category-Driven Partner Onboarding Platform
+  onboarding: {
+    listCategories: async ({ forceRefresh = false } = {}) => {
+      if (!forceRefresh && onboardingCategoriesCache) return onboardingCategoriesCache;
+      const data = await request('/onboarding/categories');
+      onboardingCategoriesCache = data;
+      for (const cat of data?.categories || []) {
+        onboardingCategoryBySlugCache.set(cat.slug, cat);
+      }
+      return data;
+    },
+
+    getCategory: async (slug, { forceRefresh = false } = {}) => {
+      if (!forceRefresh && onboardingCategoryBySlugCache.has(slug)) {
+        return onboardingCategoryBySlugCache.get(slug);
+      }
+      const data = await request(`/onboarding/categories/${encodeURIComponent(slug)}`);
+      onboardingCategoryBySlugCache.set(slug, data);
+      return data;
+    },
+
+    createSubmission: async (slug, data) =>
+      request(`/onboarding/categories/${encodeURIComponent(slug)}/submissions`, {
+        method: 'POST',
+        body: JSON.stringify({ data }),
+      }),
+
+    getSubmission: async (onboardingId) =>
+      request(`/onboarding/submissions/${encodeURIComponent(onboardingId)}`),
+
+    updateSubmission: async (onboardingId, data) =>
+      request(`/onboarding/submissions/${encodeURIComponent(onboardingId)}`, {
+        method: 'PUT',
+        body: JSON.stringify({ data }),
+      }),
+
+    createOrder: async (onboardingId) =>
+      request(`/onboarding/submissions/${encodeURIComponent(onboardingId)}/create-order`, {
+        method: 'POST',
+      }),
+
+    verifyPayment: async (onboardingId, payload) =>
+      request(`/onboarding/submissions/${encodeURIComponent(onboardingId)}/verify-payment`, {
+        method: 'POST',
+        body: JSON.stringify(payload),
+      }),
+
+    markFailed: async (onboardingId, { order_id = null, reason = null } = {}) =>
+      request(`/onboarding/submissions/${encodeURIComponent(onboardingId)}/mark-failed`, {
+        method: 'POST',
+        body: JSON.stringify({ order_id, reason }),
+      }),
+
+    listSubmissions: async ({ category_slug = '', payment_status = '', search = '', skip = 0, limit = 50 } = {}) => {
+      const q = new URLSearchParams({ skip, limit });
+      if (category_slug) q.append('category_slug', category_slug);
+      if (payment_status) q.append('payment_status', payment_status);
+      if (search && search.trim()) q.append('search', search.trim());
+      return request(`/onboarding/submissions?${q.toString()}`);
+    },
   },
 };
