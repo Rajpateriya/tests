@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import {
   ArrowRightIcon,
@@ -17,6 +17,20 @@ const formatEnumLabel = (val = '') =>
     .join('-');
 
 export const JobDetailModal = ({ job, isOpen, onClose, onApply }) => {
+  useEffect(() => {
+    if (!isOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [isOpen, onClose]);
+
   if (!isOpen || !job) return null;
 
   return createPortal(
@@ -41,13 +55,13 @@ export const JobDetailModal = ({ job, isOpen, onClose, onApply }) => {
         <div className="sticky top-0 z-10 backdrop-blur-2xl bg-white/75 dark:bg-charcoal-900/75 px-5 sm:px-8 py-5 border-b border-charcoal-900/10 dark:border-white/10 flex items-start justify-between gap-4">
           <div className="space-y-2 min-w-0">
             <div className="flex flex-wrap items-center gap-2 text-[11px] font-bold">
-              <span className="px-2.5 py-0.5 rounded-full bg-institutional-500/12 text-institutional-700 dark:text-sky-300 border border-institutional-500/25">
+              <span className="px-2.5 py-0.5 rounded-full bg-institutional-500/10 text-institutional-700 dark:text-sky-300 border border-institutional-500/25">
                 {job.department}
               </span>
-              <span className="px-2.5 py-0.5 rounded-full bg-white/70 dark:bg-white/[0.08] text-charcoal-700 dark:text-charcoal-200 border border-charcoal-200/70 dark:border-white/12">
+              <span className="px-2.5 py-0.5 rounded-full bg-white/70 dark:bg-white/[0.08] text-charcoal-700 dark:text-charcoal-200 border border-charcoal-200/70 dark:border-white/15">
                 {formatEnumLabel(job.employment_type)}
               </span>
-              <span className="px-2.5 py-0.5 rounded-full bg-emerald-500/12 text-emerald-700 dark:text-emerald-300 border border-emerald-500/25">
+              <span className="px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/25">
                 {job.openings} {job.openings === 1 ? 'Opening' : 'Openings'}
               </span>
             </div>
@@ -60,7 +74,7 @@ export const JobDetailModal = ({ job, isOpen, onClose, onApply }) => {
             type="button"
             onClick={onClose}
             aria-label="Close job details"
-            className="w-9 h-9 rounded-full flex items-center justify-center bg-white/70 dark:bg-white/[0.08] border border-white/80 dark:border-white/12 text-charcoal-600 dark:text-charcoal-300 hover:bg-white dark:hover:bg-white/[0.15] shrink-0 cursor-pointer"
+            className="w-9 h-9 rounded-full flex items-center justify-center bg-white/70 dark:bg-white/[0.08] border border-white/80 dark:border-white/15 text-charcoal-600 dark:text-charcoal-300 hover:bg-white dark:hover:bg-white/[0.15] shrink-0 cursor-pointer"
           >
             <XIcon size={18} />
           </button>
@@ -150,7 +164,7 @@ export const JobDetailModal = ({ job, isOpen, onClose, onApply }) => {
                 {job.target_industries.map((ind) => (
                   <span
                     key={ind}
-                    className="px-3 py-1.5 rounded-full text-xs font-semibold bg-white/65 dark:bg-white/[0.06] text-charcoal-800 dark:text-charcoal-200 border border-white/85 dark:border-white/12"
+                    className="px-3 py-1.5 rounded-full text-xs font-semibold bg-white/65 dark:bg-white/[0.06] text-charcoal-800 dark:text-charcoal-200 border border-white/85 dark:border-white/15"
                   >
                     {ind}
                   </span>

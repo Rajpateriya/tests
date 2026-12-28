@@ -59,7 +59,7 @@ const GLASS_PANEL =
   'backdrop-blur-2xl bg-white/70 dark:bg-charcoal-900/55 border border-white/90 dark:border-white/10 shadow-[0_18px_50px_-22px_rgba(15,23,42,0.16)] dark:shadow-[0_18px_50px_-22px_rgba(0,0,0,0.72)]';
 
 const GLASS_SELECT =
-  'w-full appearance-none pl-3.5 pr-9 py-2.5 rounded-xl border border-charcoal-200/80 dark:border-white/12 bg-white/80 dark:bg-white/[0.06] backdrop-blur-xl text-base sm:text-xs font-semibold text-charcoal-800 dark:text-white focus:outline-none focus:border-institutional-500 focus:ring-4 focus:ring-institutional-500/10 transition-all cursor-pointer';
+  'w-full appearance-none pl-3.5 pr-9 py-2.5 rounded-xl border border-charcoal-200/80 dark:border-white/15 bg-white/80 dark:bg-white/[0.06] backdrop-blur-xl text-base sm:text-xs font-semibold text-charcoal-800 dark:text-white focus:outline-none focus:border-institutional-500 focus:ring-4 focus:ring-institutional-500/10 transition-all cursor-pointer';
 
 export const CareersPage = () => {
   useSEO({
@@ -145,9 +145,9 @@ export const CareersPage = () => {
     <div className="relative overflow-hidden">
       {/* Ambient Diffusion Backdrop (kept outside space-y wrapper so zero phantom top margin) */}
       <div className="pointer-events-none fixed inset-0 overflow-hidden -z-10" aria-hidden="true">
-        <div className="absolute -top-24 left-1/2 -translate-x-1/2 w-[720px] h-[420px] rounded-full bg-gradient-to-b from-institutional-500/18 via-sky-400/14 to-transparent dark:from-institutional-600/24 dark:via-sky-500/16 dark:to-transparent blur-[110px]" />
-        <div className="absolute top-[36%] -left-28 w-[460px] h-[460px] rounded-full bg-gradient-to-tr from-sky-400/14 via-institutional-400/12 to-indigo-400/10 dark:from-sky-500/14 dark:via-institutional-600/16 dark:to-indigo-600/14 blur-[120px] animate-blob" />
-        <div className="absolute bottom-[10%] -right-28 w-[500px] h-[500px] rounded-full bg-gradient-to-bl from-indigo-400/14 via-blue-500/10 to-cyan-400/10 dark:from-indigo-600/18 dark:via-blue-600/14 dark:to-cyan-500/12 blur-[130px] animate-blob-delayed" />
+        <div className="absolute -top-24 left-1/2 -translate-x-1/2 w-[720px] h-[420px] rounded-full bg-gradient-to-b from-institutional-500/20 via-sky-400/15 to-transparent dark:from-institutional-600/25 dark:via-sky-500/15 dark:to-transparent blur-[110px]" />
+        <div className="absolute top-[36%] -left-28 w-[460px] h-[460px] rounded-full bg-gradient-to-tr from-sky-400/15 via-institutional-400/10 to-indigo-400/10 dark:from-sky-500/15 dark:via-institutional-600/15 dark:to-indigo-600/15 blur-[120px] animate-blob" />
+        <div className="absolute bottom-[10%] -right-28 w-[500px] h-[500px] rounded-full bg-gradient-to-bl from-indigo-400/15 via-blue-500/10 to-cyan-400/10 dark:from-indigo-600/20 dark:via-blue-600/15 dark:to-cyan-500/10 blur-[130px] animate-blob-delayed" />
       </div>
 
       <main className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-2 sm:pt-5 pb-10 space-y-14 sm:space-y-20">
@@ -246,7 +246,7 @@ export const CareersPage = () => {
                   aria-hidden="true"
                 />
                 <div
-                  className="pointer-events-none absolute -top-12 -right-12 w-36 h-36 rounded-full bg-gradient-to-br from-institutional-500/22 via-sky-400/15 to-indigo-500/10 blur-2xl opacity-0 scale-75 group-hover:opacity-100 group-hover:scale-125 transition-all duration-700 ease-out"
+                  className="pointer-events-none absolute -top-12 -right-12 w-36 h-36 rounded-full bg-gradient-to-br from-institutional-500/20 via-sky-400/15 to-indigo-500/10 blur-2xl opacity-0 scale-75 group-hover:opacity-100 group-hover:scale-125 transition-all duration-700 ease-out"
                   aria-hidden="true"
                 />
                 <div
@@ -306,7 +306,7 @@ export const CareersPage = () => {
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Search role or keyword..."
                 aria-label="Search open positions"
-                className="w-full pl-9 pr-3 py-2.5 rounded-xl border border-charcoal-200/80 dark:border-white/12 bg-white/80 dark:bg-white/[0.06] backdrop-blur-xl text-base sm:text-xs font-medium text-charcoal-900 dark:text-white placeholder:text-charcoal-400 focus:outline-none focus:border-institutional-500 focus:ring-4 focus:ring-institutional-500/10 transition-all"
+                className="w-full pl-9 pr-3 py-2.5 rounded-xl border border-charcoal-200/80 dark:border-white/15 bg-white/80 dark:bg-white/[0.06] backdrop-blur-xl text-base sm:text-xs font-medium text-charcoal-900 dark:text-white placeholder:text-charcoal-400 focus:outline-none focus:border-institutional-500 focus:ring-4 focus:ring-institutional-500/10 transition-all"
               />
             </div>
 
@@ -412,14 +412,14 @@ export const CareersPage = () => {
 
                   <div className="space-y-2.5 min-w-0 flex-1">
                     <div className="flex flex-wrap items-center gap-2 text-[11px] font-bold">
-                      <span className="px-2.5 py-0.5 rounded-full bg-institutional-500/12 text-institutional-700 dark:text-sky-300 border border-institutional-500/20">
+                      <span className="px-2.5 py-0.5 rounded-full bg-institutional-500/10 text-institutional-700 dark:text-sky-300 border border-institutional-500/20">
                         {job.department}
                       </span>
-                      <span className="px-2.5 py-0.5 rounded-full bg-white/80 dark:bg-white/[0.08] text-charcoal-700 dark:text-charcoal-200 border border-charcoal-200/70 dark:border-white/12">
+                      <span className="px-2.5 py-0.5 rounded-full bg-white/80 dark:bg-white/[0.08] text-charcoal-700 dark:text-charcoal-200 border border-charcoal-200/70 dark:border-white/15">
                         {formatEnumLabel(job.employment_type)}
                       </span>
                       {job.featured && (
-                        <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/12 text-emerald-700 dark:text-emerald-300 border border-emerald-500/25">
+                        <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/25">
                           <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
                           Actively Hiring
                         </span>
