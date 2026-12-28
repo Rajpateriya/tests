@@ -35,6 +35,7 @@ import {
 } from '../components/Icons';
 
 import { PassDetailModal } from '../components/PassDetailModal';
+import { LiveContestBanner } from '../components/LiveContestBanner';
 import { GlobalGlobeAnimation } from '../components/GlobalGlobeAnimation';
 import { CustomSelect } from '../components/CustomSelect';
 import { useSEO } from '../hooks/useSEO';
@@ -2145,6 +2146,11 @@ export const TestDiscoveryPage = ({ onStartTest, activeAttempt, onOpenAuthModal 
           faqs={HOME_FAQS}
           className="mt-8 sm:mt-12"
         />
+
+        {/* ========================================================================= */}
+        {/* 14. LIVE CONTEST BANNER (Just Above Global Footer, Site-Theme Matched)    */}
+        {/* ========================================================================= */}
+        <LiveContestBanner />
       </main>
 
       {/* Top-Down Interactive Pass Details & Courses Modal */}

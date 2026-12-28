@@ -24,6 +24,7 @@ import {
   CartIcon,
   EditIcon,
   TargetIcon,
+  TrophyIcon,
 } from './Icons';
 import { EditProfileModal } from './EditProfileModal';
 
@@ -343,6 +344,16 @@ export const Navbar = ({ activeAttempt, onOpenAuthModal }) => {
                 Courses & Quizzes
               </Link>
               <Link
+                to={ROUTES.contests}
+                className={`inline-flex items-center gap-1 px-3 py-1.5 rounded-full transition-colors ${isOn(ROUTES.contests)
+                  ? 'bg-charcoal-900 text-white dark:bg-charcoal-100 dark:text-charcoal-900 font-bold shadow-sm'
+                  : 'text-charcoal-600 dark:text-charcoal-400 hover:text-charcoal-900 dark:hover:text-charcoal-200 hover:bg-charcoal-100/60 dark:hover:bg-charcoal-800/60'
+                  }`}
+              >
+                <TrophyIcon size={13} className="text-amber-500" />
+                <span>Contests</span>
+              </Link>
+              <Link
                 to={ROUTES.typing}
                 className={`inline-flex items-center gap-1 px-3 py-1.5 rounded-full transition-colors ${isOn(ROUTES.typing)
                   ? 'bg-charcoal-900 text-white dark:bg-charcoal-100 dark:text-charcoal-900 font-bold shadow-sm'
@@ -383,6 +394,17 @@ export const Navbar = ({ activeAttempt, onOpenAuthModal }) => {
               >
                 <SparklesIcon size={14} className="text-amber-500" />
                 <span>Courses</span>
+              </button>
+
+              <button
+                onClick={() => handleNavClick(ROUTES.contests)}
+                className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full transition-all ${isOn(ROUTES.contests)
+                  ? 'bg-charcoal-900 text-white dark:bg-charcoal-100 dark:text-charcoal-900 font-bold shadow-sm'
+                  : 'text-charcoal-600 dark:text-charcoal-400 hover:text-charcoal-900 dark:hover:text-charcoal-200 hover:bg-charcoal-100/60 dark:hover:bg-charcoal-800/60'
+                  }`}
+              >
+                <TrophyIcon size={14} className="text-amber-500" />
+                <span>Contests</span>
               </button>
 
               <button
@@ -442,6 +464,17 @@ export const Navbar = ({ activeAttempt, onOpenAuthModal }) => {
               </button>
 
               <button
+                onClick={() => handleNavClick(ROUTES.contests)}
+                className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full transition-all ${isOn(ROUTES.contests)
+                  ? 'bg-charcoal-900 text-white dark:bg-charcoal-100 dark:text-charcoal-900 font-bold shadow-sm'
+                  : 'text-charcoal-600 dark:text-charcoal-400 hover:text-charcoal-900 dark:hover:text-charcoal-200 hover:bg-charcoal-100/60 dark:hover:bg-charcoal-800/60'
+                  }`}
+              >
+                <TrophyIcon size={14} className="text-amber-500" />
+                <span>Contests</span>
+              </button>
+
+              <button
                 onClick={() => handleNavClick(ROUTES.typing)}
                 className={`inline-flex items-center gap-1 px-3 py-1.5 rounded-full transition-all ${isOn(ROUTES.typing)
                   ? 'bg-charcoal-900 text-white dark:bg-charcoal-100 dark:text-charcoal-900 font-bold shadow-sm'
@@ -479,6 +512,21 @@ export const Navbar = ({ activeAttempt, onOpenAuthModal }) => {
               <span className="text-[10px] text-amber-750 dark:text-amber-400 font-semibold">Coins</span>
             </button>
           )}
+
+          {/* Direct Mobile Contests Button (1-tap access on phones without opening menu) */}
+          <button
+            onClick={() => handleNavClick(ROUTES.contests)}
+            className={`md:hidden relative inline-flex items-center gap-1 p-1.5 sm:px-2.5 sm:py-1.5 rounded-full transition-colors focus:outline-none cursor-pointer ${isOn(ROUTES.contests)
+                ? 'bg-amber-500/20 text-amber-700 dark:text-amber-300 ring-1 ring-amber-500/40'
+                : 'text-amber-600 dark:text-amber-400 hover:bg-amber-500/10'
+              }`}
+            aria-label="Live Contests"
+            title="Live Contests & Rank Map"
+          >
+            <TrophyIcon size={16} />
+            <span className="hidden sm:inline text-[11px] font-extrabold">Contests</span>
+            <span className="absolute top-0.5 right-0.5 w-2 h-2 rounded-full bg-emerald-500 ring-2 ring-white dark:ring-charcoal-900" />
+          </button>
 
           {/* Notifications Bell */}
           <NotificationBell sessionKey={user?.id} isAdmin={isAdmin} />
@@ -987,6 +1035,20 @@ export const Navbar = ({ activeAttempt, onOpenAuthModal }) => {
                   </button>
 
                   <button
+                    onClick={() => handleNavClick(ROUTES.contests)}
+                    className={`w-full text-left py-2.5 px-3.5 rounded-xl flex items-center justify-between transition-colors ${isOn(ROUTES.contests)
+                        ? 'bg-institutional-50 text-institutional-700 dark:bg-institutional-950/60 dark:text-institutional-300 font-bold'
+                        : 'text-charcoal-700 dark:text-charcoal-300 hover:bg-charcoal-100 dark:hover:bg-charcoal-800'
+                      }`}
+                  >
+                    <div className="flex items-center gap-2.5">
+                      <TrophyIcon size={16} className="text-amber-500" />
+                      <span>Live Contests & Rank Map</span>
+                    </div>
+                    <ChevronDownIcon size={14} className="-rotate-90 text-charcoal-400" />
+                  </button>
+
+                  <button
                     onClick={() => {
                       if (!user) {
                         setMobileMenuOpen(false);
@@ -1079,6 +1141,20 @@ export const Navbar = ({ activeAttempt, onOpenAuthModal }) => {
                     <div className="flex items-center gap-2.5">
                       <SparklesIcon size={16} />
                       <span>Courses Management</span>
+                    </div>
+                    <ChevronDownIcon size={14} className="-rotate-90 text-charcoal-400" />
+                  </button>
+
+                  <button
+                    onClick={() => handleNavClick(ROUTES.contests)}
+                    className={`w-full text-left py-2.5 px-3.5 rounded-xl flex items-center justify-between transition-colors ${isOn(ROUTES.contests)
+                        ? 'bg-purple-50 text-purple-700 dark:bg-purple-950/60 dark:text-purple-300 font-bold'
+                        : 'text-charcoal-700 dark:text-charcoal-300 hover:bg-charcoal-100 dark:hover:bg-charcoal-800'
+                      }`}
+                  >
+                    <div className="flex items-center gap-2.5">
+                      <TrophyIcon size={16} className="text-amber-500" />
+                      <span>Contests & Rank Map</span>
                     </div>
                     <ChevronDownIcon size={14} className="-rotate-90 text-charcoal-400" />
                   </button>

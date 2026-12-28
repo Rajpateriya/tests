@@ -1002,4 +1002,48 @@ export const api = {
       return request(`/onboarding/submissions?${q.toString()}`);
     },
   },
+
+  // Contests, Integrated Course Arena, Live Rank Map & PrepCoins Prize Pool
+  contests: {
+    list: async (status = '') => {
+      const q = status ? `?status=${encodeURIComponent(status)}` : '';
+      return request(`/contests${q}`);
+    },
+
+    getDetail: async (contestId) =>
+      request(`/contests/${encodeURIComponent(contestId)}`),
+
+    getRankMap: async (contestId) =>
+      request(`/contests/${encodeURIComponent(contestId)}/rank-map`),
+
+    getMyDashboard: async () =>
+      request('/contests/my-dashboard'),
+
+    registerFree: async (contestId) =>
+      request(`/contests/${encodeURIComponent(contestId)}/register`, {
+        method: 'POST',
+      }),
+
+    createOrder: async (contestId) =>
+      request(`/contests/${encodeURIComponent(contestId)}/create-order`, {
+        method: 'POST',
+      }),
+
+    verifyPayment: async (contestId, payload) =>
+      request(`/contests/${encodeURIComponent(contestId)}/verify-payment`, {
+        method: 'POST',
+        body: JSON.stringify(payload),
+      }),
+
+    create: async (payload) =>
+      request('/contests', {
+        method: 'POST',
+        body: JSON.stringify(payload),
+      }),
+
+    distributeRewards: async (contestId) =>
+      request(`/contests/${encodeURIComponent(contestId)}/distribute-rewards`, {
+        method: 'POST',
+      }),
+  },
 };

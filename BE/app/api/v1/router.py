@@ -4,6 +4,7 @@ from app.api.v1.endpoints import (
     attempts,
     auth,
     cart,
+    contests,
     courses,
     generation,
     notifications,
@@ -39,4 +40,5 @@ api_v1_router.include_router(notifications.router)
 api_v1_router.include_router(payments.router)
 api_v1_router.include_router(payments.router, prefix="/payments")
 api_v1_router.include_router(onboarding.router)
+api_v1_router.include_router(contests.router)
 

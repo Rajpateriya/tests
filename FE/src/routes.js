@@ -20,12 +20,14 @@ export const ROUTES = {
   onboardingCategory: '/onboarding-category',
   onboardingCategoryTypo: '/onboaring-category',
   onboardingBase: '/onboarding',
+  contests: '/contest',
 };
 
 export const onboardingCategoryPath = (slug) => `${ROUTES.onboardingBase}/${encodeURIComponent(slug)}`;
+export const contestDetailPath = (contestId) => `${ROUTES.contests}/${encodeURIComponent(contestId)}`;
 
 // /dashboard/<tab>; the first one is the default.
-export const DASHBOARD_TABS = ['mission', 'analytics', 'courses', 'typing', 'mocks', 'support'];
+export const DASHBOARD_TABS = ['mission', 'analytics', 'courses', 'contest', 'typing', 'mocks', 'support'];
 
 export const courseDetailPath = (courseId) => `${ROUTES.courses}/${encodeURIComponent(courseId)}`;
 

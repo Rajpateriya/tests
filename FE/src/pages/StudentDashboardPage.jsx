@@ -35,6 +35,7 @@ import {
 } from '../components/Icons';
 
 import { AnalyticsDashboardView } from '../components/AnalyticsDashboardView';
+import { ContestDashboardPanel } from '../components/ContestDashboardPanel';
 
 /**
  * Competitive Mock Test Platform — Executive Student Dashboard & Learning Hub
@@ -816,6 +817,7 @@ export const StudentDashboardPage = ({ onSelectAttempt, onStartTest }) => {
           { id: 'analytics', label: 'Analytics & Mastery', icon: BarChart3Icon },
           // From the signed-in user's own profile (already in context), not the tab's lazy-loaded list.
           { id: 'courses', label: 'My Enrolled Courses', icon: BookOpenIcon, count: (user?.profile?.enrolled_courses || []).length },
+          { id: 'contest', label: 'Contests', icon: TrophyIcon },
           { id: 'typing', label: 'Typing Master', icon: ZapIcon },
           { id: 'mocks', label: 'Mock Test Catalog', icon: LayersIcon },
           { id: 'support', label: 'My Tickets', icon: MessageSquareIcon, count: myTickets.length || undefined },
@@ -1501,6 +1503,11 @@ export const StudentDashboardPage = ({ onSelectAttempt, onStartTest }) => {
             ))}
           </div>
         </div>
+      )}
+
+      {/* TAB: CONTEST DASHBOARD & LIVE RANK MAP */}
+      {activeTab === 'contest' && (
+        <ContestDashboardPanel onStartTest={onStartTest} />
       )}
 
       {/* TAB: MY SUPPORT TICKETS (only what this account itself raised) */}

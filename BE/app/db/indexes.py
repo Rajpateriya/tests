@@ -127,6 +127,19 @@ async def init_db_indexes(db: AsyncIOMotorDatabase) -> None:
         ])
     except Exception as e:
         logger.warning(f"Could not create partner_onboardings indexes: {e}")
+
+    # Contests & registrations collection indexes
+    try:
+        await db.contests.create_indexes([
+            IndexModel([("status", ASCENDING)], name="idx_contests_status"),
+            IndexModel([("created_at", ASCENDING)], name="idx_contests_created_at"),
+        ])
+        await db.contest_registrations.create_indexes([
+            IndexModel([("contest_id", ASCENDING), ("user_id", ASCENDING)], unique=True, name="idx_contest_reg_unique"),
+            IndexModel([("user_id", ASCENDING)], name="idx_contest_reg_user"),
+        ])
+    except Exception as e:
+        logger.warning(f"Could not create contest indexes: {e}")
     # Remove legacy mock/default passes so empty state returns 'No passes available'
     try:
         res = await db.passes.delete_many({"_id": {"$in": ["pass_monthly", "pass_annual", "pass_7_days"]}})

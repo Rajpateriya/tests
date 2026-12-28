@@ -22,6 +22,8 @@ import { Footer } from './components/Footer';
 import { CartPage } from './pages/CartPage';
 import { OnboardingCategoryPage } from './pages/OnboardingCategoryPage';
 import { PartnerOnboardingPage } from './pages/PartnerOnboardingPage';
+import { ContestsPage } from './pages/ContestsPage';
+import { ContestDetailPage } from './pages/ContestDetailPage';
 import { api } from './services/api';
 import { ROUTES, DASHBOARD_TABS, homePathFor } from './routes';
 
@@ -438,6 +440,21 @@ function AppContent() {
           <Route
             path={`${ROUTES.onboardingBase}/:categorySlug`}
             element={<PartnerOnboardingPage />}
+          />
+
+          {/* Contests, Integrated Course Arena & Live Rank Map */}
+          <Route
+            path={ROUTES.contests}
+            element={<ContestsPage onOpenAuthModal={handleOpenAuthModal} />}
+          />
+          <Route
+            path={`${ROUTES.contests}/:contestId`}
+            element={
+              <ContestDetailPage
+                onStartTest={handleStartTest}
+                onOpenAuthModal={handleOpenAuthModal}
+              />
+            }
           />
 
           {/* Anything else goes home */}
