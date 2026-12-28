@@ -33,6 +33,7 @@ import {
   XIcon,
 } from '../components/Icons';
 import { CustomSelect } from '../components/CustomSelect';
+import { AdminJobApplicationsPanel } from '../components/AdminJobApplicationsPanel';
 
 const EXAM_OPTIONS = [
   'SSC CGL',
@@ -217,7 +218,7 @@ const formatDate = (value) =>
   value ? new Date(value).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' }) : '—';
 
 // Admin Studio addresses: /admin/users, /admin/courses, /admin/tests, /admin/tests/<test id>, /admin/health
-const ADMIN_TABS = ['users', 'courses', 'tests', 'support', 'health'];
+const ADMIN_TABS = ['users', 'courses', 'tests', 'careers', 'support', 'health'];
 const parseAdminPath = (pathname) => {
   const [, , tab, id] = pathname.split('/');
   return {
@@ -1317,6 +1318,18 @@ export const AdminStudioPage = () => {
         >
           <CrownIcon size={15} />
           <span>Exam Passes ({passes?.length || 0})</span>
+        </button>
+
+        <button
+          onClick={() => setActiveTab('careers')}
+          className={`px-4 py-2.5 rounded-xl transition-all cursor-pointer flex items-center gap-2 shrink-0 ${
+            activeTab === 'careers'
+              ? 'bg-institutional-600 text-white shadow-sm font-extrabold'
+              : 'text-charcoal-600 dark:text-charcoal-400 hover:text-charcoal-900 dark:hover:text-white hover:bg-charcoal-100 dark:hover:bg-charcoal-800'
+          }`}
+        >
+          <UserCheckIcon size={15} />
+          <span>Job Applications</span>
         </button>
 
         <button
@@ -3279,6 +3292,11 @@ export const AdminStudioPage = () => {
           </div>
         </div>,
         document.body
+      )}
+
+      {/* TAB: CAREERS & JOB APPLICATIONS (Admin Only) */}
+      {activeTab === 'careers' && (
+        <AdminJobApplicationsPanel onToast={showToast} />
       )}
 
       {/* TAB 4: INFRASTRUCTURE & TELEMETRY */}

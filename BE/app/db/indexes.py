@@ -140,6 +140,21 @@ async def init_db_indexes(db: AsyncIOMotorDatabase) -> None:
         ])
     except Exception as e:
         logger.warning(f"Could not create contest indexes: {e}")
+
+    # Careers & recruitment collection indexes
+    try:
+        await db.job_openings.create_indexes([
+            IndexModel([("status", ASCENDING), ("department", ASCENDING)], name="idx_jobs_status_dept"),
+            IndexModel([("employment_type", ASCENDING), ("work_mode", ASCENDING)], name="idx_jobs_type_mode"),
+            IndexModel([("created_at", ASCENDING)], name="idx_jobs_created_at"),
+        ])
+        await db.job_applications.create_indexes([
+            IndexModel([("job_id", ASCENDING), ("email", ASCENDING)], unique=True, name="idx_job_apps_unique"),
+            IndexModel([("status", ASCENDING)], name="idx_job_apps_status"),
+            IndexModel([("created_at", ASCENDING)], name="idx_job_apps_created_at"),
+        ])
+    except Exception as e:
+        logger.warning(f"Could not create career indexes: {e}")
     # Remove legacy mock/default passes so empty state returns 'No passes available'
     try:
         res = await db.passes.delete_many({"_id": {"$in": ["pass_monthly", "pass_annual", "pass_7_days"]}})

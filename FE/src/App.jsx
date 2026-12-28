@@ -24,6 +24,7 @@ import { OnboardingCategoryPage } from './pages/OnboardingCategoryPage';
 import { PartnerOnboardingPage } from './pages/PartnerOnboardingPage';
 import { ContestsPage } from './pages/ContestsPage';
 import { ContestDetailPage } from './pages/ContestDetailPage';
+import { CareersPage } from './pages/CareersPage';
 import { api } from './services/api';
 import { ROUTES, DASHBOARD_TABS, homePathFor } from './routes';
 
@@ -456,6 +457,9 @@ function AppContent() {
               />
             }
           />
+
+          {/* Careers & Recruitment */}
+          <Route path={ROUTES.careers} element={<CareersPage />} />
 
           {/* Anything else goes home */}
           <Route path="*" element={<Navigate to={homePathFor(user)} replace />} />

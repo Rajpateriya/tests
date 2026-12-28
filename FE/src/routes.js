@@ -21,6 +21,7 @@ export const ROUTES = {
   onboardingCategoryTypo: '/onboaring-category',
   onboardingBase: '/onboarding',
   contests: '/contest',
+  careers: '/careers',
 };
 
 export const onboardingCategoryPath = (slug) => `${ROUTES.onboardingBase}/${encodeURIComponent(slug)}`;

@@ -404,6 +404,15 @@ export const Footer = () => {
                     </Link>
                   </li>
                   <li>
+                    <Link to={ROUTES.careers}
+                      className="group flex items-center gap-1 text-charcoal-600 dark:text-charcoal-400 hover:text-institutional-600 dark:hover:text-institutional-300 transition-colors text-left cursor-pointer leading-tight sm:leading-normal"
+                      title="Careers at PrepMagnet"
+                    >
+                      <ChevronRightIcon size={12} className="hidden sm:inline-block opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all text-institutional-600 dark:text-institutional-400 shrink-0" />
+                      <span>Careers</span>
+                    </Link>
+                  </li>
+                  <li>
                     <Link to={ROUTES.refund}
                       className="group flex items-center gap-1 text-charcoal-600 dark:text-charcoal-400 hover:text-institutional-600 dark:hover:text-institutional-300 transition-colors text-left cursor-pointer leading-tight sm:leading-normal"
                       title="Cancellation & Refund Policy"
@@ -558,6 +567,12 @@ export const Footer = () => {
                   className="hover:text-institutional-600 dark:hover:text-institutional-300 transition-colors underline-offset-4 hover:underline"
                 >
                   About Us
+                </Link>
+                <span>•</span>
+                <Link to={ROUTES.careers}
+                  className="hover:text-institutional-600 dark:hover:text-institutional-300 transition-colors underline-offset-4 hover:underline"
+                >
+                  Careers
                 </Link>
                 <span>•</span>
                 <Link to={ROUTES.refund}

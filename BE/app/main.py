@@ -42,6 +42,8 @@ async def lifespan(app: FastAPI):
         try:
             db = db_manager.get_database()
             await init_db_indexes(db)
+            from app.services.career_service import ensure_initial_career_opening
+            await ensure_initial_career_opening(db)
             logger.info("Database indexes completed in background.")
         except Exception as exc:
             logger.error(f"Background database initialization error: {exc}", exc_info=True)

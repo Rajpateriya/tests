@@ -3,6 +3,7 @@ from app.api.v1.endpoints import (
     admin,
     attempts,
     auth,
+    careers,
     cart,
     contests,
     courses,
@@ -41,4 +42,5 @@ api_v1_router.include_router(payments.router)
 api_v1_router.include_router(payments.router, prefix="/payments")
 api_v1_router.include_router(onboarding.router)
 api_v1_router.include_router(contests.router)
+api_v1_router.include_router(careers.router)
 

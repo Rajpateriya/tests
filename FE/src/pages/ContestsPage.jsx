@@ -123,13 +123,13 @@ export const ContestsPage = ({ onOpenAuthModal }) => {
         {/* Hero */}
         <section className="relative rounded-[24px] sm:rounded-[32px] p-5 sm:p-10 backdrop-blur-2xl bg-white/65 dark:bg-charcoal-900/55 border border-white/85 dark:border-white/15 shadow-xl overflow-hidden">
           <div className="max-w-3xl space-y-3">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-800 dark:text-amber-300 text-xs font-extrabold uppercase tracking-wider">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-institutional-500/12 border border-institutional-500/25 text-institutional-700 dark:text-sky-300 text-xs font-extrabold uppercase tracking-wider">
               <TrophyIcon size={14} />
               <span>PrepMagnet Live Contests</span>
             </div>
-            <h1 className="text-[28px] sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-charcoal-900 dark:text-white leading-tight">
+            <h1 className="text-[28px] sm:text-4xl lg:text-5xl font-black tracking-tight text-charcoal-950 dark:text-white leading-tight">
               Compete live, track your{' '}
-              <span className="bg-gradient-to-r from-amber-500 via-orange-500 to-institutional-600 bg-clip-text text-transparent">
+              <span className="bg-gradient-to-r from-institutional-600 via-sky-500 to-indigo-600 dark:from-sky-300 dark:via-blue-300 dark:to-indigo-300 bg-clip-text text-transparent">
                 Rank Map & win prizes
               </span>
             </h1>

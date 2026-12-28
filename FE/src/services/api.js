@@ -1046,4 +1046,57 @@ export const api = {
         method: 'POST',
       }),
   },
+
+  // Careers & Recruitment Module
+  careers: {
+    getMeta: async () => request('/careers/meta'),
+
+    listJobs: async ({ department = '', employment_type = '', work_mode = '', search = '' } = {}) => {
+      const q = new URLSearchParams();
+      if (department) q.append('department', department);
+      if (employment_type) q.append('employment_type', employment_type);
+      if (work_mode) q.append('work_mode', work_mode);
+      if (search && search.trim()) q.append('search', search.trim());
+      const qs = q.toString() ? `?${q.toString()}` : '';
+      return request(`/careers/jobs${qs}`);
+    },
+
+    getJob: async (jobId) =>
+      request(`/careers/jobs/${encodeURIComponent(jobId)}`),
+
+    apply: async (jobId, payload) =>
+      request(`/careers/jobs/${encodeURIComponent(jobId)}/apply`, {
+        method: 'POST',
+        body: JSON.stringify(payload),
+      }),
+
+    adminListJobs: async () => request('/careers/admin/jobs'),
+
+    adminCreateJob: async (payload) =>
+      request('/careers/admin/jobs', {
+        method: 'POST',
+        body: JSON.stringify(payload),
+      }),
+
+    adminUpdateJob: async (jobId, payload) =>
+      request(`/careers/admin/jobs/${encodeURIComponent(jobId)}`, {
+        method: 'PUT',
+        body: JSON.stringify(payload),
+      }),
+
+    adminListApplications: async ({ job_id = '', status = '', search = '' } = {}) => {
+      const q = new URLSearchParams();
+      if (job_id) q.append('job_id', job_id);
+      if (status) q.append('status', status);
+      if (search && search.trim()) q.append('search', search.trim());
+      const qs = q.toString() ? `?${q.toString()}` : '';
+      return request(`/careers/admin/applications${qs}`);
+    },
+
+    adminUpdateApplicationStatus: async (applicationId, { status, admin_note = null }) =>
+      request(`/careers/admin/applications/${encodeURIComponent(applicationId)}/status`, {
+        method: 'PUT',
+        body: JSON.stringify({ status, admin_note }),
+      }),
+  },
 };
